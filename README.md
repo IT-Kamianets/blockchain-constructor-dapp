@@ -92,17 +92,10 @@ tools/e2e-chain.sh     # demo chain + integration test: a coin and a token sent 
 ### blockchain-client from GitHub
 
 `@wawjs/blockchain-client` is not on npm yet, so `package.json` takes it from GitHub at a pinned
-commit. Its repository does not commit `dist/` and has no `prepare` script yet, so a GitHub install
-contains no built code and the build fails with "Could not resolve @wawjs/blockchain-client".
-Until blockchain-client adds `"prepare": "npm run build"` (or is published to npm), build it next to
-this repository and copy the output in after `npm install`:
-
-```bash
-(cd ../blockchain-client && npm ci && npm run build)
-cp -r ../blockchain-client/dist node_modules/@wawjs/blockchain-client/
-```
-
-The deploy workflow needs the same fix upstream before it can build.
+commit. blockchain-client builds itself on install (`prepare`), so `npm install` is enough. npm may
+print an `install-scripts` warning for it; the built code is there anyway. To move to a newer
+client, change the commit in `package.json` and run `npm install`. When the client is on npm,
+replace the GitHub reference with a version range.
 
 ## License
 

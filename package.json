@@ -23,7 +23,7 @@
 		"@angular/router": "22.3.0",
 		"@angular/ssr": "22.3.0",
 		"@cosmjs/encoding": "^0.39.0",
-		"@wawjs/blockchain-client": "github:IT-Kamianets/blockchain-client#0f88083a6a5000a3e182485ac59b6a910338c59b",
+		"@wawjs/blockchain-client": "github:IT-Kamianets/blockchain-client#03cbfc181436ce1a559456e708dd22ffe59bafd0",
 		"@wawjs/ngx-core": "22.0.17",
 		"@wawjs/ngx-translate": "22.0.17",
 		"@wawjs/ngx-ui": "22.0.17",
