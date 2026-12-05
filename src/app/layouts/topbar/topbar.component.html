@@ -1,0 +1,41 @@
+<header class="site-header">
+	<div class="container-x flex items-center justify-between gap-3 py-2">
+		<a
+			class="site-brand ds-plain inline-flex min-h-11 items-center gap-2"
+			routerLink="/"
+			[attr.aria-label]="'Go to the wallet' | tr"
+		>
+			<img ngSrc="logo-144.png" width="144" height="144" priority alt="" />
+			<span>{{ chainName }}</span>
+			<span class="ds-badge ds-badge-outline ds-mono">{{ network }}</span>
+		</a>
+
+		<div class="flex items-center gap-1">
+			<button
+				class="ds-btn ds-btn-ghost gap-2 px-2"
+				type="button"
+				[attr.aria-label]="('Switch language to' | tr) + ' ' + nextLanguage().nativeName"
+				(click)="switchLanguage()"
+			>
+				<img
+					class="h-[18px] w-6 rounded-[3px] object-cover"
+					alt=""
+					[ngSrc]="currentLanguage().flagSrc"
+					width="24"
+					height="18"
+				/>
+				<span class="ds-mono uppercase">{{ currentLanguage().code }}</span>
+			</button>
+			<button
+				class="ds-btn ds-btn-ghost"
+				type="button"
+				[attr.aria-label]="
+					(mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') | tr
+				"
+				(click)="toggleMode()"
+			>
+				{{ (mode() === 'dark' ? 'Light' : 'Dark') | tr }}
+			</button>
+		</div>
+	</div>
+</header>

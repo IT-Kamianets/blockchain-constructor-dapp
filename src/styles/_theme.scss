@@ -1,0 +1,92 @@
+/* Chain ITKP semantic tokens. A warm reading surface and an ink-blue counterpart. */
+:root,
+html[data-mode='dark'] {
+	color-scheme: dark;
+
+	--background: oklch(0.174 0.026 256);
+	--foreground: oklch(0.96 0.009 79);
+	--card: oklch(0.215 0.028 255);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--primary: oklch(0.804 0.125 79);
+	--primary-foreground: oklch(0.205 0.039 63);
+	--secondary: oklch(0.257 0.031 253);
+	--secondary-foreground: var(--foreground);
+	--muted: oklch(0.228 0.028 255);
+	--muted-foreground: oklch(0.743 0.025 255);
+	--accent: oklch(0.303 0.042 73);
+	--accent-foreground: oklch(0.902 0.07 83);
+	--destructive: oklch(0.68 0.18 24);
+	--border: oklch(0.325 0.031 254);
+	--input: oklch(0.196 0.027 255);
+	--ring: oklch(0.827 0.127 79);
+	--figure: oklch(0.784 0.11 81);
+	--section: oklch(0.195 0.029 255);
+
+	--shadow-xs: 0 1px 2px oklch(0 0 0 / 0.14);
+	--shadow-card: none;
+	--shadow-chip: none;
+	--shadow-chip-hover: 0 0 0 3px color-mix(in oklch, var(--primary) 20%, transparent);
+	--shadow-inset: none;
+}
+
+html[data-mode='light'] {
+	color-scheme: light;
+
+	--background: oklch(0.972 0.013 83);
+	--foreground: oklch(0.231 0.028 257);
+	--card: oklch(0.993 0.004 85);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--primary: oklch(0.466 0.104 63);
+	--primary-foreground: oklch(0.99 0.009 86);
+	--secondary: oklch(0.939 0.021 83);
+	--secondary-foreground: var(--foreground);
+	--muted: oklch(0.947 0.018 84);
+	--muted-foreground: oklch(0.456 0.025 254);
+	--accent: oklch(0.916 0.047 81);
+	--accent-foreground: oklch(0.366 0.085 62);
+	--destructive: oklch(0.52 0.19 24);
+	--border: oklch(0.864 0.025 84);
+	--input: var(--card);
+	--ring: oklch(0.49 0.116 68);
+	--figure: oklch(0.49 0.105 68);
+	--section: oklch(0.949 0.019 82);
+
+	--shadow-xs: 0 1px 2px oklch(0.22 0.03 65 / 0.07);
+}
+
+:root {
+	--font-sans:
+		'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+		Arial, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	--radius: 0.5rem;
+	--radius-pill: 624.9375rem;
+	--radius-sm: calc(var(--radius) - 0.25rem);
+	--radius-md: calc(var(--radius) - 0.125rem);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 0.25rem);
+
+	--container: 78rem;
+	--measure: 70ch;
+
+	/* motion */
+	--easing: cubic-bezier(0.25, 0.8, 0.25, 1);
+	--motion-fast: 0.15s;
+
+	/* Legacy names, consumed by @wawjs/ngx-ui styles */
+	--c-bg-primary: var(--background);
+	--c-bg-secondary: var(--card);
+	--c-bg-tertiary: var(--secondary);
+	--c-border: var(--border);
+	--c-text: var(--foreground);
+	--c-text-strong: var(--foreground);
+	--c-text-muted: var(--muted-foreground);
+	--c-placeholder: var(--muted-foreground);
+	--c-primary: var(--primary);
+	--c-primary-hover: var(--primary);
+	--c-on-primary: var(--primary-foreground);
+	--c-danger: var(--destructive);
+}

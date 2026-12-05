@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk" data-startup-language="ua">
+	<head>
+		<meta charset="utf-8" />
+		<title>Гаманець Demo Chain</title>
+		<base href="/" />
+		<meta name="color-scheme" content="dark light" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<script>
+			try {
+				const storedMode = localStorage.getItem('theme.mode');
+				const preferredMode =
+					storedMode === 'dark' || storedMode === 'light' ? storedMode : 'dark';
+				document.documentElement.setAttribute('data-mode', preferredMode);
+			} catch {}
+		</script>
+		<meta
+			name="description"
+			content="dApp мережі Demo Chain: гаманець Keplr, баланси й перекази."
+		/>
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#0b111c" />
+		<link rel="icon" type="image/png" href="favicon.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Startup screen (ngx-ui provideStartup): decide before first paint whether to cover the page. -->
+		<script>
+			(function () {
+				var root = document.documentElement;
+				var show = root.getAttribute('data-startup') === 'always';
+				if (!show) {
+					try {
+						// ngx-translate saves the language through the ngx-core store ('waStore' prefix).
+						var language = localStorage.getItem('waStoretranslate.language');
+						var base = root.getAttribute('data-startup-language');
+						show = !!language && !!base && language !== base;
+					} catch (e) {}
+				}
+				if (show) {
+					root.classList.add('wstartup-pending');
+					// Safety net in case the app bundle never starts.
+					setTimeout(function () {
+						root.classList.remove('wstartup-pending');
+					}, 15000);
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<div id="wstartup" class="wstartup" role="status" aria-live="polite">
+			<div class="wstartup__content">
+				<div class="wstartup__halo">
+					<img
+						class="wstartup__logo"
+						src="logo-144.png"
+						alt=""
+						width="128"
+						height="128"
+					/>
+				</div>
+				<span class="wstartup__label">Loading</span>
+			</div>
+		</div>
+		<app-root></app-root>
+	</body>
+</html>

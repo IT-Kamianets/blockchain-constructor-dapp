@@ -1,0 +1,62 @@
+name: Build and deploy to GitHub Pages
+
+on:
+    push:
+        branches:
+            - master
+    pull_request:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: pages-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Install Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '24'
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Lint
+              run: npm run lint
+
+            - name: Unit tests
+              run: npm test
+
+            # A project site lives under /<repository>/; set the BASE_HREF variable to / when the
+            # site has its own domain (CNAME).
+            - name: Build (prerendered)
+              env:
+                  BASE_HREF: ${{ vars.BASE_HREF || format('/{0}/', github.event.repository.name) }}
+              run: npx ng build --base-href "$BASE_HREF"
+
+            - name: Prepare GitHub Pages files
+              run: |
+                  cp dist/dapp/browser/404/index.html dist/dapp/browser/404.html
+                  touch dist/dapp/browser/.nojekyll
+                  if [ -f CNAME ]; then cp CNAME dist/dapp/browser/; fi
+
+            - name: Publish to the gh-pages branch
+              if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+              env:
+                  TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  cd dist/dapp/browser
+                  git init --quiet
+                  git config user.name "github-actions[bot]"
+                  git config user.email "github-actions[bot]@users.noreply.github.com"
+                  git add --all .
+                  git commit --quiet -m "Deploy ${GITHUB_SHA}"
+                  git push --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gh-pages
