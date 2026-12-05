@@ -80,6 +80,9 @@
 								spellcheck="false"
 								[placeholder]="chain.prefix + '1...'"
 								[formField]="lookupForm.address"
+								[attr.aria-invalid]="
+									lookupForm.address().touched() && lookupForm.address().invalid()
+								"
 							/>
 							<button class="ds-btn ds-btn-secondary" type="submit">
 								{{ 'View' | tr }}
@@ -253,6 +256,9 @@
 								spellcheck="false"
 								[placeholder]="chain.prefix + '1...'"
 								[formField]="sendForm.recipient"
+								[attr.aria-invalid]="
+									sendForm.recipient().touched() && sendForm.recipient().invalid()
+								"
 							/>
 							@if (sendForm.recipient().touched() && sendForm.recipient().invalid()) {
 								@for (error of sendForm.recipient().errors(); track error.kind) {
@@ -279,6 +285,9 @@
 								autocomplete="off"
 								placeholder="0.0"
 								[formField]="sendForm.amount"
+								[attr.aria-invalid]="
+									sendForm.amount().touched() && sendForm.amount().invalid()
+								"
 							/>
 							@if (sendForm.amount().touched() && sendForm.amount().invalid()) {
 								@for (error of sendForm.amount().errors(); track error.kind) {
@@ -297,6 +306,9 @@
 								type="text"
 								autocomplete="off"
 								[formField]="sendForm.memo"
+								[attr.aria-invalid]="
+									sendForm.memo().touched() && sendForm.memo().invalid()
+								"
 							/>
 							@if (sendForm.memo().invalid()) {
 								@for (error of sendForm.memo().errors(); track error.kind) {
